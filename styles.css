@@ -132,3 +132,35 @@ main,.hero,footer{position:relative;z-index:1}
 @keyframes softPulse{0%,100%{opacity:1}50%{opacity:.72}}
 @media(max-width:600px){.ambient-petal:nth-child(even){display:none}.ambient-petal{animation-duration:32s!important}.venue-card,.family-grid article{box-shadow:0 10px 28px rgba(20,4,10,.16)}}
 @media(prefers-reduced-motion:reduce){.ambient-petals{display:none}.section h2:after{transform:scaleX(1);transition:none}.timeline:before{transform:scaleY(1);transition:none}.closing .ornament,.closing-names{animation:none}.venue-section.in-view .venue-card{animation:none}}
+
+
+/* Full-screen envelope invitation entrance */
+.invitation-gate{position:fixed;inset:0;z-index:20;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:28px 20px;background:radial-gradient(ellipse at 50% 42%,#702a43 0%,#4e1728 55%,#35101c 100%);color:var(--ink);transition:opacity .85s ease,visibility .85s ease;overflow:hidden}
+.invitation-gate:before,.invitation-gate:after{content:"";position:absolute;width:min(86vw,680px);aspect-ratio:1;border:1px solid rgba(228,189,123,.2);border-radius:50%;pointer-events:none}
+.invitation-gate:after{width:min(70vw,540px);border-style:dashed;opacity:.6}
+.invitation-gate.is-opening{opacity:0;visibility:hidden;pointer-events:none}
+.gate-glow{position:absolute;width:260px;height:260px;border-radius:50%;background:rgba(228,189,123,.12);filter:blur(65px);pointer-events:none}
+.gate-kicker{position:relative;z-index:1;color:var(--gold);font-size:9px;letter-spacing:3px;margin:0 0 30px}
+.envelope-scene{width:min(78vw,330px);height:220px;display:grid;place-items:center;perspective:900px;position:relative;z-index:1}
+.envelope{position:relative;width:100%;height:190px;transform-style:preserve-3d;filter:drop-shadow(0 20px 24px rgba(15,2,7,.3));transition:transform .8s ease}
+.envelope-back{position:absolute;inset:0;background:#d9ad70;border-radius:5px;z-index:0}
+.envelope-letter{position:absolute;left:7%;right:7%;bottom:5px;height:155px;background:#f7ead8;color:#61243a;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;z-index:1;transition:transform 1s cubic-bezier(.2,.8,.2,1);box-shadow:0 0 18px rgba(20,4,10,.13)}
+.envelope-letter span{font:600 8px 'DM Sans',sans-serif;letter-spacing:3px;color:#a77a4e}
+.envelope-letter strong{font:italic 31px 'Cormorant Garamond',serif;font-weight:500}
+.envelope-letter i{color:#b86b76;font-weight:400}
+.envelope-letter small{font:9px 'DM Sans',sans-serif;letter-spacing:2px;color:#98724e}
+.envelope-front{position:absolute;inset:0;background:linear-gradient(145deg,#a86a58,#7a3546);clip-path:polygon(0 0,50% 58%,100% 0,100% 100%,0 100%);z-index:3;border-radius:4px}
+.envelope-flap{position:absolute;inset:0;background:linear-gradient(135deg,#e5c18b,#b7835f);clip-path:polygon(0 0,100% 0,50% 62%);transform-origin:top;transform:rotateX(0deg);backface-visibility:visible;z-index:4;transition:transform .9s cubic-bezier(.2,.7,.2,1),z-index 0s .45s}
+.envelope-seal{position:absolute;left:50%;top:53%;transform:translate(-50%,-50%);width:42px;height:42px;border-radius:50%;display:grid;place-items:center;background:#64263a;color:#f4d59f;border:1px solid #e4bd7b;font-size:22px;z-index:5;box-shadow:0 4px 12px rgba(30,5,12,.22);transition:opacity .3s,transform .5s}
+.invitation-gate.is-opening .envelope-flap{transform:rotateX(180deg);z-index:1}
+.invitation-gate.is-opening .envelope-letter{transform:translateY(-115px);transition-delay:.3s}
+.invitation-gate.is-opening .envelope-seal{opacity:0;transform:translate(-50%,-50%) scale(.4)}
+.invitation-gate h2{position:relative;z-index:1;font:500 clamp(36px,6vw,52px) 'Cormorant Garamond',serif;color:var(--wine-deep);margin:12px 0 8px}
+.gate-copy{position:relative;z-index:1;font:17px/1.6 'Cormorant Garamond',serif;color:var(--muted);margin:0 0 20px}
+.open-invitation{position:relative;z-index:1;border:1px solid var(--gold);background:transparent;color:var(--gold);padding:14px 25px;font:600 9px 'DM Sans',sans-serif;letter-spacing:2px;cursor:pointer;transition:background .25s,color .25s,transform .25s}
+.open-invitation span{margin-left:10px;font-size:14px}
+.open-invitation:hover{background:var(--gold);color:#4e1728;transform:translateY(-2px)}
+.gate-hint{position:relative;z-index:1;color:rgba(228,189,123,.55);font:8px 'DM Sans',sans-serif;letter-spacing:3px;margin:14px 0 0}
+.invitation-gate.is-opening .gate-kicker,.invitation-gate.is-opening h2,.invitation-gate.is-opening .gate-copy,.invitation-gate.is-opening .open-invitation,.invitation-gate.is-opening .gate-hint{opacity:0;transition:opacity .35s}
+@media(max-width:600px){.envelope-scene{height:190px;width:min(84vw,300px)}.envelope{height:166px}.envelope-letter{height:138px}.envelope-letter strong{font-size:28px}.invitation-gate{padding:20px}}
+@media(prefers-reduced-motion:reduce){.invitation-gate,.envelope,.envelope-letter,.envelope-flap,.envelope-seal{transition-duration:.01ms!important}}
