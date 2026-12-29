@@ -135,3 +135,28 @@ invitationGate.addEventListener('keydown',event=>{
 });
 const reducedMotion=window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 window.setTimeout(openTheInvitation,reducedMotion?100:850);
+
+
+// Wedding soundtrack: starts only after the visitor interacts with the invitation.
+const weddingMusic=document.getElementById('weddingMusic');
+const musicToggle=document.getElementById('musicToggle');
+if(weddingMusic&&musicToggle){
+  weddingMusic.volume=0.42;
+  function syncMusicButton(){
+    const playing=!weddingMusic.paused;
+    musicToggle.setAttribute('aria-pressed',String(playing));
+    musicToggle.setAttribute('aria-label',playing?'Pause wedding music':'Play wedding music');
+    musicToggle.querySelector('span').textContent=playing?'Music on':'Music off';
+  }
+  async function startWeddingMusic(){
+    try{await weddingMusic.play();}catch(error){/* The visitor can retry with the music button. */}
+    syncMusicButton();
+  }
+  musicToggle.addEventListener('click',async()=>{
+    if(weddingMusic.paused){await startWeddingMusic();}
+    else{weddingMusic.pause();syncMusicButton();}
+  });
+  if(openInvitation){openInvitation.addEventListener('click',startWeddingMusic,{once:true});}
+  weddingMusic.addEventListener('play',syncMusicButton);
+  weddingMusic.addEventListener('pause',syncMusicButton);
+}
