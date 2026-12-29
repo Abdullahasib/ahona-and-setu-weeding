@@ -127,11 +127,11 @@ function openTheInvitation(){
   if(!invitationGate||invitationOpened)return;
   invitationOpened=true;
   invitationGate.classList.add('is-opening');
-  window.setTimeout(()=>invitationGate.remove(),2250);
+  window.setTimeout(()=>invitationGate.remove(),1350);
 }
 openInvitation.addEventListener('click',openTheInvitation);
 invitationGate.addEventListener('keydown',event=>{
   if(event.key==='Escape'){openTheInvitation();}
 });
 const reducedMotion=window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-window.setTimeout(openTheInvitation,reducedMotion?250:1100);
+window.setTimeout(openTheInvitation,reducedMotion?100:450);
