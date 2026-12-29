@@ -118,17 +118,20 @@ if(timeline && 'IntersectionObserver' in window){
 }
 
 
-// Envelope opening: invite guests into the page with one deliberate tap.
+
+// The grand entrance opens automatically; the button remains as an accessible skip/open control.
 const invitationGate=document.getElementById('invitationGate');
 const openInvitation=document.getElementById('openInvitation');
+let invitationOpened=false;
 function openTheInvitation(){
-  if(!invitationGate||invitationGate.classList.contains('is-opening'))return;
+  if(!invitationGate||invitationOpened)return;
+  invitationOpened=true;
   invitationGate.classList.add('is-opening');
-  document.body.classList.remove('invitation-locked');
-  window.setTimeout(()=>invitationGate.remove(),1250);
+  window.setTimeout(()=>invitationGate.remove(),2250);
 }
-document.body.classList.add('invitation-locked');
 openInvitation.addEventListener('click',openTheInvitation);
 invitationGate.addEventListener('keydown',event=>{
   if(event.key==='Escape'){openTheInvitation();}
 });
+const reducedMotion=window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+window.setTimeout(openTheInvitation,reducedMotion?250:1100);
