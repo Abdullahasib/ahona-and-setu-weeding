@@ -137,7 +137,7 @@ const reducedMotion=window.matchMedia('(prefers-reduced-motion: reduce)').matche
 window.setTimeout(openTheInvitation,reducedMotion?100:850);
 
 
-// Wedding soundtrack: starts only after the visitor interacts with the invitation.
+// Wedding soundtrack: attempt autoplay on page load; browsers may require a visitor gesture.
 const weddingMusic=document.getElementById('weddingMusic');
 const musicToggle=document.getElementById('musicToggle');
 if(weddingMusic&&musicToggle){
@@ -156,6 +156,9 @@ if(weddingMusic&&musicToggle){
     if(weddingMusic.paused){await startWeddingMusic();}
     else{weddingMusic.pause();syncMusicButton();}
   });
+  // Try immediately on page load. If the browser blocks audible autoplay,
+  // the invitation button or music control will start playback on the visitor's first tap.
+  startWeddingMusic();
   if(openInvitation){openInvitation.addEventListener('click',startWeddingMusic,{once:true});}
   weddingMusic.addEventListener('play',syncMusicButton);
   weddingMusic.addEventListener('pause',syncMusicButton);
