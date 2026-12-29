@@ -76,3 +76,25 @@ footer{padding:22px;font-size:9px;letter-spacing:2px;color:var(--muted);border-t
 @keyframes nudge{0%,100%{transform:translateY(0)}50%{transform:translateY(5px)}}
 @media(max-width:600px){.hero{margin:6px;min-height:calc(100svh - 12px);padding:66px 14px 70px}.hero:before,.hero:after{width:88vw}.hero-flower{font-size:50px}.flower-a{left:2%;top:13%}.flower-b{right:2%;bottom:13%}.names{gap:10px}.names h1{font-size:clamp(55px,16vw,84px);letter-spacing:-2px}.names span{font-size:30px}.intro{font-size:23px}.subintro{font-size:16px;max-width:280px}.fullnames{font-size:15px}.section{padding:76px 19px}.family-grid{grid-template-columns:1fr}.dress-pair{gap:20px;flex-wrap:wrap}.dress-pair>div{min-width:130px}.dress-pair h3{font-size:23px}.countdown{gap:10px}.countdown div{min-width:54px}.countdown b{font-size:37px}.countdown span{font-size:8px;letter-spacing:1px}.date-reveal strong{font-size:36px}.venue-card{padding:38px 17px}.closing{padding:82px 20px}.timeline{margin-left:10px;margin-right:0}}
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{scroll-behavior:auto!important;animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}.js-ready .section,.js-ready .closing,.js-ready footer,.js-ready .timeline article,.js-ready .family-grid article,.js-ready .dress-pair>div{opacity:1;transform:none}}
+
+
+/* Romantic motion details inspired by the reference invitation */
+.scratch-card{position:relative;width:min(100%,390px);height:174px;margin:32px auto 18px;border:1px solid var(--gold);border-radius:5px;overflow:hidden;background:linear-gradient(135deg,#3c1423,#6d2a43);box-shadow:0 16px 42px rgba(20,4,10,.24)}
+.date-reveal{position:absolute;inset:0;z-index:0;display:flex;flex-direction:column;align-items:center;justify-content:center;opacity:1;transform:none;max-height:none;margin:0;padding:15px;transition:transform .8s ease,opacity .8s ease}
+.date-reveal p{margin:0 0 5px}
+.date-reveal strong{font-size:clamp(32px,7vw,43px)}
+.date-reveal span{margin-top:4px}
+.date-reveal .revealed-note{font:600 8px 'DM Sans',sans-serif;letter-spacing:2px;color:var(--gold);margin-top:9px}
+#scratchCanvas{position:absolute;inset:0;z-index:2;display:block;cursor:crosshair;touch-action:none;transition:opacity .7s ease}
+.scratch-card.revealed #scratchCanvas{opacity:0;pointer-events:none}
+.scratch-card.revealed .date-reveal{transform:scale(1.035)}
+.reveal-fallback{margin:0 0 12px}
+.hero .ornament,.hero .eyebrow,.hero .intro,.hero .subintro,.hero .names,.hero .fullnames{animation:romanticEnter 1s both}
+.hero .eyebrow{animation-delay:.12s}.hero .intro{animation-delay:.22s}.hero .subintro{animation-delay:.32s}.hero .names{animation-delay:.42s}.hero .fullnames{animation-delay:.58s}
+.hero:before{animation:slowOrbit 34s linear infinite}
+.hero:after{animation:slowOrbit 48s linear infinite reverse}
+.hero-flower{filter:drop-shadow(0 8px 15px rgba(228,189,123,.14))}
+@keyframes romanticEnter{from{opacity:0;transform:translateY(20px)}to{opacity:1;transform:translateY(0)}}
+@keyframes slowOrbit{to{transform:rotate(360deg) scale(.92)}}
+@media(max-width:600px){.scratch-card{height:164px;width:min(100%,350px)}}
+@media(prefers-reduced-motion:reduce){.hero .ornament,.hero .eyebrow,.hero .intro,.hero .subintro,.hero .names,.hero .fullnames{animation:none;opacity:1}.hero:before,.hero:after{animation:none}}
