@@ -193,3 +193,10 @@ main,.hero,footer{position:relative;z-index:1}
 .door-gate.is-opening .gate-kicker,.door-gate.is-opening h2,.door-gate.is-opening .gate-copy,.door-gate.is-opening .open-invitation,.door-gate.is-opening .gate-hint{opacity:0;transition:opacity .45s ease}
 @media(max-width:600px){.door-frame{width:82vw;height:62vh;min-height:360px;border-width:6px}.door-detail{inset:12% 9%}.door-gate h2{font-size:39px}.door-gate .gate-copy{font-size:16px}}
 @media(prefers-reduced-motion:reduce){.door-panel{transition-duration:.01ms!important}.door-light{transition-duration:.01ms!important}}
+
+
+/* Discreet wedding music control */
+.music-toggle{position:fixed;right:18px;bottom:18px;z-index:20;display:flex;align-items:center;gap:9px;padding:11px 16px;border:1px solid var(--gold);border-radius:999px;background:rgba(45,12,25,.92);color:#f4dfbd;font:600 11px 'DM Sans',sans-serif;letter-spacing:1px;box-shadow:0 8px 24px rgba(0,0,0,.2);cursor:pointer;backdrop-filter:blur(8px)}
+.music-toggle[aria-pressed="true"]{background:#8a3d50;color:#fff5e8}
+.music-toggle:focus-visible{outline:2px solid var(--gold);outline-offset:3px}
+@media(max-width:600px){.music-toggle{right:12px;bottom:12px;padding:10px 13px}}
