@@ -1,12 +1,58 @@
 const revealBtn=document.getElementById('revealBtn');
 const dateReveal=document.getElementById('dateReveal');
-revealBtn.addEventListener('click',()=>{
-  dateReveal.classList.add('show');
-  revealBtn.querySelector('span').textContent='♥';
-  revealBtn.querySelector('small').textContent='OUR SPECIAL DAY';
-  revealBtn.setAttribute('aria-expanded','true');
-});
+const scratchCard=document.getElementById('scratchCard');
+const scratchCanvas=document.getElementById('scratchCanvas');
+const scratchContext=scratchCanvas.getContext('2d',{willReadFrequently:true});
+let scratching=false, lastScratchCheck=0, revealed=false;
+function paintScratchSurface(){
+  const rect=scratchCard.getBoundingClientRect();
+  const ratio=Math.min(window.devicePixelRatio||1,2);
+  scratchCanvas.width=Math.round(rect.width*ratio);
+  scratchCanvas.height=Math.round(rect.height*ratio);
+  scratchCanvas.style.width=rect.width+'px';
+  scratchCanvas.style.height=rect.height+'px';
+  scratchContext.setTransform(ratio,0,0,ratio,0,0);
+  const gradient=scratchContext.createLinearGradient(0,0,rect.width,rect.height);
+  gradient.addColorStop(0,'#7a3048');gradient.addColorStop(.5,'#592034');gradient.addColorStop(1,'#3d1423');
+  scratchContext.globalCompositeOperation='source-over';
+  scratchContext.fillStyle=gradient;scratchContext.fillRect(0,0,rect.width,rect.height);
+  scratchContext.strokeStyle='rgba(228,189,123,.75)';scratchContext.lineWidth=1;
+  scratchContext.strokeRect(9,9,rect.width-18,rect.height-18);
+  scratchContext.textAlign='center';scratchContext.fillStyle='#f1d5a4';
+  scratchContext.font='28px Georgia';scratchContext.fillText('♡',rect.width/2,rect.height/2-7);
+  scratchContext.font='600 10px Arial';scratchContext.letterSpacing='2px';
+  scratchContext.fillText('SCRATCH TO REVEAL',rect.width/2,rect.height/2+23);
+  scratchContext.font='11px Georgia';scratchContext.fillStyle='rgba(255,239,220,.8)';
+  scratchContext.fillText('A little surprise awaits',rect.width/2,rect.height/2+43);
+}
+function finishReveal(){
+  if(revealed)return;revealed=true;scratchCard.classList.add('revealed');
+  dateReveal.classList.add('show');revealBtn.setAttribute('aria-expanded','true');
+  revealBtn.textContent='♥  The date is revealed';
+  if(navigator.vibrate)navigator.vibrate(25);
+}
+function scratchAt(event){
+  if(revealed)return;
+  const rect=scratchCanvas.getBoundingClientRect();
+  const x=event.clientX-rect.left,y=event.clientY-rect.top;
+  scratchContext.globalCompositeOperation='destination-out';
+  scratchContext.beginPath();scratchContext.arc(x,y,22,0,Math.PI*2);scratchContext.fill();
+  const now=Date.now();
+  if(now-lastScratchCheck>220){lastScratchCheck=now;
+    try{const pixels=scratchContext.getImageData(0,0,scratchCanvas.width,scratchCanvas.height).data;let clear=0,total=0;
+      for(let i=3;i<pixels.length;i+=32){total++;if(pixels[i]<80)clear++;}
+      if(total&&clear/total>.34)finishReveal();
+    }catch(e){}
+  }
+}
+scratchCanvas.addEventListener('pointerdown',event=>{if(revealed)return;scratching=true;scratchCanvas.setPointerCapture(event.pointerId);scratchAt(event);});
+scratchCanvas.addEventListener('pointermove',event=>{if(scratching)scratchAt(event);});
+['pointerup','pointercancel','lostpointercapture'].forEach(type=>scratchCanvas.addEventListener(type,()=>{scratching=false;}));
+scratchCanvas.addEventListener('keydown',event=>{if(event.key==='Enter'||event.key===' '){event.preventDefault();finishReveal();}});
+revealBtn.addEventListener('click',finishReveal);
 revealBtn.setAttribute('aria-expanded','false');
+paintScratchSurface();
+window.addEventListener('resize',()=>{if(!revealed)paintScratchSurface();},{passive:true});
 
 const weddingDate=new Date('2027-02-05T19:00:00+06:00').getTime();
 const countdown=document.getElementById('countdown');
