@@ -116,3 +116,19 @@ if(timeline && 'IntersectionObserver' in window){
   },{threshold:0.25});
   timelineObserver.observe(timeline);
 }
+
+
+// Envelope opening: invite guests into the page with one deliberate tap.
+const invitationGate=document.getElementById('invitationGate');
+const openInvitation=document.getElementById('openInvitation');
+function openTheInvitation(){
+  if(!invitationGate||invitationGate.classList.contains('is-opening'))return;
+  invitationGate.classList.add('is-opening');
+  document.body.classList.remove('invitation-locked');
+  window.setTimeout(()=>invitationGate.remove(),1250);
+}
+document.body.classList.add('invitation-locked');
+openInvitation.addEventListener('click',openTheInvitation);
+invitationGate.addEventListener('keydown',event=>{
+  if(event.key==='Escape'){openTheInvitation();}
+});
